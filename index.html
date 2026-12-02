@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daylight — a calmer way to plan your day.">
+  <title>Daylight — Your Personal Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>  <!------Defer: tells the browser to load the script after the page has loaded and one more we can add it bottom of the document as well----->
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daylight home">
+        <span class="brand-icon">✳</span>
+        Daylight
+      </a>
+
+      <p class="nav-heading">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#today">☀️ Today</a>
+        <a class="nav-link" href="#habits">🌱 Habits</a>
+        <a class="nav-link" href="#focus">◷ Focus room</a>
+        <a class="nav-link" href="#insights">↗ Insights</a>
+      </nav>
+
+      <p class="sidebar-note">Small steps. Meaningful days.</p>
+    </aside>
+
+    <main class="main-content" id="today">
+      <header class="topbar">
+        <span class="eyebrow">YOUR PERSONAL SPACE</span>
+        <button id="theme-toggle" type="button">
+          Toggle theme
+        </button>
+      </header>
+
+      <section class="welcome">
+        <p class="eyebrow">A FRESH START</p>
+        <h1>Make today count.</h1>
+        <p>A little progress is still progress.</p>
+      </section>
+
+      <section class="stats" aria-label="Daily overview">
+        <article class="stat-card">
+          <p>Tasks completed</p>
+          <h2 id="completed-count">0</h2>
+        </article>
+        <article class="stat-card">
+          <p>Habits today</p>
+          <h2 id="habit-count">0 / 3</h2>
+        </article>
+        <article class="stat-card">
+          <p>Focus minutes</p>
+          <h2 id="focus-count">0</h2>
+        </article>
+      </section>
+
+      <section class="task-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PRIORITIES</p>
+            <h2>Today's tasks</h2>
+          </div>
+          <span id="task-count">0 tasks</span>
+        </div>
+
+        <form id="task-form">
+          <label class="sr-only" for="task-input">
+            New task
+          </label>
+          <input
+            id="task-input"
+            type="text"
+            placeholder="What would you like to do?"
+            required
+            maxlength="120"
+          >
+          <button type="submit">+ Add task</button>
+        </form>
+
+        <ul id="task-list" aria-live="polite"></ul>
+        <p id="empty-message">Your day is a blank canvas. Add your first task!</p>
+      </section>
+
+      <footer>
+        Made for better days. One step at a time.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
